@@ -1,9 +1,12 @@
 # Changelog
 
+## 3.104.1
+
+- Re-enabled config screen
+
 ## 3.104.0
 
 - Updated to mc26.3
-- Re-enabled config screen
 
 ## 3.104.0-beta.1
 
