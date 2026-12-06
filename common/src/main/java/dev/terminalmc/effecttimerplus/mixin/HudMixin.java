@@ -21,11 +21,10 @@ package dev.terminalmc.effecttimerplus.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.terminalmc.effecttimerplus.config.Config;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -62,7 +61,7 @@ public abstract class HudMixin {
             method = "extractEffects",
             at = @At("HEAD")
     )
-    private void scale(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo ci) {
+    private void scale(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         float scale = (float) Config.get().scale;
         graphics.pose().pushMatrix();
         graphics.pose().translate(graphics.guiWidth() * (1 - scale), 0.0F);
@@ -73,7 +72,7 @@ public abstract class HudMixin {
             method = "extractEffects",
             at = @At("RETURN")
     )
-    private void descale(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo ci) {
+    private void descale(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         graphics.pose().popMatrix();
     }
 
@@ -81,12 +80,12 @@ public abstract class HudMixin {
             method = "extractEffects",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
+                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
             )
     )
     private void createOverlayRunnable(
             GuiGraphicsExtractor graphics,
-            RenderPipeline pipeline,
+            GuiPipeline pipeline,
             Identifier sprite,
             int x,
             int y,
@@ -179,15 +178,11 @@ public abstract class HudMixin {
             method = "extractEffects",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
+                    target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
                     shift = At.Shift.AFTER
             )
     )
-    private void AddOverlayRunnable(
-            GuiGraphicsExtractor graphics,
-            DeltaTracker deltaTracker,
-            CallbackInfo ci
-    ) {
+    private void AddOverlayRunnable(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (effectTimerPlus$runnable != null) {
             effectTimerPlus$runnable.run();
         }

@@ -28,9 +28,9 @@ import dev.terminalmc.effecttimerplus.mixin.accessor.HudAccessor;
 import dev.terminalmc.effecttimerplus.util.IndicatorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -422,19 +422,19 @@ public class YaclScreenProvider {
             for (MobEffectInstance effect : DEMO_EFFECTS) {
                 if (effect.isAmbient()) {
                     graphics.blitSprite(
-                            RenderPipelines.GUI_TEXTURED,
+                            GuiPipeline.TEXTURED,
                             HudAccessor.etp$getEffectBackgroundAmbientSprite(),
                             movingX, movingY, spriteSize, spriteSize
                     );
                 } else {
                     graphics.blitSprite(
-                            RenderPipelines.GUI_TEXTURED,
+                            GuiPipeline.TEXTURED,
                             HudAccessor.etp$getEffectBackgroundSprite(),
                             movingX, movingY, spriteSize, spriteSize
                     );
                 }
                 graphics.blitSprite(
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         Hud.getMobEffectSprite(effect.getEffect()),
                         movingX + 3, movingY + 3, iconSize, iconSize, ARGB.white(1.0F)
                 );
